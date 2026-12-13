@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Hospital OPD Agent
+Week-01-Hospital-OPD-Agent/data/*.db
+**/__pycache__/
+**/*.pyc
+.venv/
+venv/
+.env
+.env.*
