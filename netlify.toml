@@ -1,0 +1,13 @@
+# Static portfolio site for the 12 Weeks of Agentic AI challenge.
+# The site is plain HTML/CSS/JS in /public, so there is no build step.
+# The Python agent projects (FastAPI, Streamlit, Ollama) are run locally
+# and are not deployed to Netlify.
+[build]
+  publish = "public"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
