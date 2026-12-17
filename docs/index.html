@@ -1,306 +1,860 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navaneethakrishnan S · 12 Weeks of Agentic AI</title>
-  <meta name="description" content="AI engineering portfolio of Navaneethakrishnan S: twelve agentic AI projects in twelve weeks, built with Python, LangGraph, LangChain, FastAPI and Docker.">
-  <meta name="theme-color" content="#081226">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Navaneethakrishnan S | AI Engineering Portfolio</title>
+
+<meta name="description"
+content="Portfolio of Navaneethakrishnan S. Exploring AI engineering, intelligent agents, Python, LangGraph, automation and data-driven applications.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #070b18;
+    --surface: #10182b;
+    --surface2: #17223b;
+    --text: #f1f5ff;
+    --muted: #a0aec5;
+    --blue: #38bdf8;
+    --purple: #a78bfa;
+    --border: rgba(255,255,255,.10);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1160px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7,11,24,.93);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+nav {
+    max-width: 1160px;
+    margin: auto;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 660px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 80% 25%, rgba(92,50,190,.20), transparent 45%),
+      radial-gradient(ellipse at 10% 75%, rgba(0,155,255,.12), transparent 45%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    padding: 110px 0;
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid rgba(56,189,248,.35);
+    background: rgba(56,189,248,.08);
+    color: var(--blue);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 76px);
+    letter-spacing: -2.5px;
+    line-height: 1.12;
+    margin: 0 0 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    color: #d8e3f5;
+    font-size: clamp(19px, 2.5vw, 27px);
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 700px;
+    font-size: 17px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 23px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: transform .2s, background .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, #0284c7, #7c3aed);
+    color: white;
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.25);
+    color: white;
+}
+
+/* SECTIONS */
+
+section.content-section {
+    padding: 95px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -1px;
+    margin: 0 0 12px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+.section-line {
+    width: 65px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    border-radius: 5px;
+    margin: 20px auto;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.about-text strong {
+    color: var(--text);
+}
+
+.info-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.info-row {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row small {
+    color: var(--muted);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-row strong {
+    color: var(--text);
+}
+
+/* SKILLS */
+
+.skills-section {
+    background: #0b1121;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.skill-card {
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: transform .2s, border-color .2s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56,189,248,.5);
+}
+
+.skill-card h3 {
+    color: var(--blue);
+    margin: 0 0 18px;
+    font-size: 18px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 7px;
+    color: #dce6f7;
+    font-size: 13px;
+}
+
+/* PROJECTS */
+
+.project-card {
+    background: linear-gradient(145deg, #121c34, #0c1426);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 40px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.project-label {
+    color: var(--blue);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 800;
+}
+
+.project-card h3 {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.project-card p {
+    color: var(--muted);
+}
+
+.project-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.feature {
+    background: rgba(255,255,255,.035);
+    border: 1px solid var(--border);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.project-note {
+    padding: 16px;
+    background: rgba(56,189,248,.06);
+    border-left: 3px solid var(--blue);
+    border-radius: 5px;
+    font-size: 14px;
+    margin: 24px 0;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background:
+      radial-gradient(ellipse at center, rgba(64,45,140,.15), transparent 65%);
+}
+
+.contact-box {
+    text-align: center;
+    max-width: 650px;
+    margin: auto;
+}
+
+.contact-box p {
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ANIMATION */
+
+.fade-in {
+    animation: fadeUp .8s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 850px) {
+    .about-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 560px;
+    }
+
+    .hero-content {
+        padding: 80px 0;
+    }
+}
+
+@media(max-width: 560px) {
+    nav {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .project-card {
+        padding: 25px;
+    }
+
+    .project-features {
+        grid-template-columns: 1fr;
+    }
+
+    section.content-section {
+        padding: 65px 0;
+    }
+}
+</style>
 </head>
+
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="nav" id="top">
-    <a class="brand" href="#top" aria-label="Back to top">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span class="brand-text">Navaneethakrishnan S</span>
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
-      <span class="sr-only">Menu</span>
-      <span class="bar"></span><span class="bar"></span>
-    </button>
-    <nav id="nav-links" class="nav-links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#contact" class="nav-cta">Contact</a>
+<!-- NAVIGATION -->
+
+<header>
+    <nav>
+        <a href="#home" class="logo">
+            Navaneethakrishnan<span>.</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </div>
     </nav>
-  </header>
+</header>
 
-  <main id="main">
-    <!-- HOME -->
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow mono reveal">// 12 Weeks of Agentic AI Development Challenge</p>
-        <h1 class="reveal" style="--d:1">
-          Navaneethakrishnan&nbsp;S
-        </h1>
-        <p class="role reveal" style="--d:2">
-          Senior Engineer <span class="role-sep" aria-hidden="true">→</span> <em>aspiring AI Engineer</em>
-        </p>
-        <p class="lede reveal" style="--d:3">
-          Twelve weeks, twelve working AI agents. Each one solves a real-world
-          problem with tool-calling LLMs, a proper API and a database behind it,
-          and each one ships with its source code.
-        </p>
-        <div class="hero-actions reveal" style="--d:4">
-          <a class="btn btn-primary" href="#projects">See the projects</a>
-          <a class="btn btn-ghost" href="https://github.com/Naveentnmtp/12-Weeks-of-Agentic-AI" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-            View on GitHub
-          </a>
-        </div>
-      </div>
+<main>
 
-      <aside class="tracker reveal" style="--d:3" aria-label="Challenge progress">
-        <div class="tracker-head">
-          <span class="mono">challenge.progress</span>
-          <span class="mono tracker-count"><strong>01</strong> / 12</span>
-        </div>
-        <ol class="tracker-grid">
-          <li class="cell is-live" title="Week 01 · Hospital OPD AI Assistant"><span>01</span></li>
-          <li class="cell is-next" title="Week 02 · Up next"><span>02</span></li>
-          <li class="cell"><span>03</span></li>
-          <li class="cell"><span>04</span></li>
-          <li class="cell"><span>05</span></li>
-          <li class="cell"><span>06</span></li>
-          <li class="cell"><span>07</span></li>
-          <li class="cell"><span>08</span></li>
-          <li class="cell"><span>09</span></li>
-          <li class="cell"><span>10</span></li>
-          <li class="cell"><span>11</span></li>
-          <li class="cell"><span>12</span></li>
-        </ol>
-        <div class="tracker-bar" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="1" aria-label="Weeks shipped">
-          <span style="--p: 8.33%"></span>
-        </div>
-        <ul class="tracker-legend mono">
-          <li><i class="dot dot-live"></i>Prototype shipped</li>
-          <li><i class="dot dot-next"></i>In progress</li>
-          <li><i class="dot"></i>Planned</li>
-        </ul>
-      </aside>
-    </section>
+<!-- HERO -->
 
-    <!-- ABOUT -->
-    <section class="section about" id="about">
-      <header class="section-head">
-        <span class="index mono">01</span>
-        <h2>About me</h2>
-      </header>
-      <div class="about-body">
-        <p class="about-lead">
-          I'm a Senior Engineer who has spent years turning raw data into
-          decisions, and I'm now building the AI applications that act on it.
-        </p>
-        <div class="about-cols">
-          <p>
-            My background is in <strong>SQL</strong> and <strong>Power BI</strong>:
-            modelling data, writing the queries behind reporting, and building
-            dashboards that teams use every day. Along the way, <strong>Python</strong>
-            and <strong>automation</strong> became my main tools for removing
-            repetitive manual work.
-          </p>
-          <p>
-            Today I focus on <strong>AI application development</strong>: agents
-            that call tools, check their answers against real data, and sit behind
-            proper APIs. This challenge is how I'm doing it in public, one
-            working project each week.
-          </p>
-        </div>
-        <dl class="facts">
-          <div><dt class="mono">Focus</dt><dd>Agentic AI applications</dd></div>
-          <div><dt class="mono">Foundation</dt><dd>SQL · Power BI · Python</dd></div>
-          <div><dt class="mono">Approach</dt><dd>Ship every week, learn in public</dd></div>
-        </dl>
-      </div>
-    </section>
+<section class="hero" id="home">
+    <div class="container">
 
-    <!-- SKILLS -->
-    <section class="section skills" id="skills">
-      <header class="section-head">
-        <span class="index mono">02</span>
-        <h2>Technical skills</h2>
-      </header>
-      <div class="skill-groups">
-        <div class="skill-group">
-          <h3 class="mono">Languages &amp; data</h3>
-          <ul class="chips">
-            <li>Python</li>
-            <li>SQL</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3 class="mono">Agents &amp; LLMs</h3>
-          <ul class="chips">
-            <li>LangGraph</li>
-            <li>LangChain</li>
-            <li>Ollama</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3 class="mono">APIs &amp; interfaces</h3>
-          <ul class="chips">
-            <li>FastAPI</li>
-            <li>Streamlit</li>
-          </ul>
-        </div>
-        <div class="skill-group">
-          <h3 class="mono">Delivery</h3>
-          <ul class="chips">
-            <li>Docker</li>
-            <li>GitHub</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+        <div class="hero-content fade-in">
 
-    <!-- PROJECTS -->
-    <section class="section projects" id="projects">
-      <header class="section-head">
-        <span class="index mono">03</span>
-        <h2>Projects</h2>
-      </header>
+            <div class="badge">
+                AI Engineering & Intelligent Automation
+            </div>
 
-      <article class="feature reveal-on-scroll">
-        <div class="feature-main">
-          <div class="feature-tags">
-            <span class="tag tag-week mono">Week 01</span>
-            <span class="tag tag-status mono"><i class="dot dot-live"></i>Working prototype</span>
-          </div>
-          <h3>Hospital OPD AI Assistant</h3>
-          <p>
-            A working learning prototype of an outpatient-department assistant.
-            Patients can find a doctor, check open appointment slots, confirm a
-            booking and receive an OPD token, either through a chat interface
-            or through a REST API.
-          </p>
-          <ul class="capabilities">
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.2-4.2"/></svg>
-              <div><strong>Doctor search</strong><span>Find doctors by department</span></div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-              <div><strong>Appointment availability</strong><span>Slots checked against the database</span></div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-              <div><strong>Booking confirmation</strong><span>Explicit confirm step before saving</span></div>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6Z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>
-              <div><strong>Token generation</strong><span>Queue tokens such as OPD-0007</span></div>
-            </li>
-          </ul>
-          <p class="note">
-            <span class="mono note-label">In progress</span>
-            Conversational booking improvements: handling multi-turn requests
-            more naturally, so the full booking can be completed in chat.
-          </p>
-          <div class="feature-actions">
-            <a class="btn btn-primary" href="https://github.com/Naveentnmtp/12-Weeks-of-Agentic-AI/tree/main/Week-01-Hospital-OPD-Agent" target="_blank" rel="noopener">View source</a>
-          </div>
-        </div>
+            <h1>
+                Hi, I'm<br>
+                <span class="gradient-text">
+                    Navaneethakrishnan S
+                </span>
+            </h1>
 
-        <div class="feature-side" aria-label="Example conversation and stack">
-          <div class="chat" aria-hidden="true">
-            <div class="chat-top mono"><span></span><span></span><span></span>opd-assistant</div>
-            <p class="msg msg-user">Is Dr. Kumar available tomorrow at 10 AM?</p>
-            <p class="msg msg-bot">
-              <span class="mono src">verified_database</span>
-              Dr. Kumar is available tomorrow at 10:00. Would you like to prepare a booking?
+            <h2>
+                Senior Engineer | Aspiring AI Engineer
+            </h2>
+
+            <p>
+                I build intelligent applications that combine
+                artificial intelligence, automation and
+                data-driven decision-making.
             </p>
-            <p class="msg msg-user">Yes, book it for Ravi.</p>
-            <p class="msg msg-bot">
-              Booking confirmed. Your token is <strong class="mono">OPD-0007</strong>.
+
+            <p>
+                My focus is on developing practical AI agents,
+                integrating language models with real-world tools,
+                and transforming complex business processes
+                into intelligent workflows.
             </p>
-          </div>
-          <ul class="stack mono">
-            <li>LangChain agent</li>
-            <li>Ollama · qwen2.5</li>
-            <li>FastAPI</li>
-            <li>SQLite</li>
-            <li>Streamlit UI</li>
-          </ul>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    Explore My Projects
+                </a>
+
+                <a
+                  href="https://github.com/Naveentnmtp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline">
+                    GitHub Profile
+                </a>
+
+            </div>
+
         </div>
-      </article>
-    </section>
+    </div>
+</section>
 
-    <!-- GITHUB -->
-    <section class="section repo" id="github">
-      <a class="repo-card reveal-on-scroll" href="https://github.com/Naveentnmtp/12-Weeks-of-Agentic-AI" target="_blank" rel="noopener">
-        <div>
-          <span class="index mono">04 · GitHub</span>
-          <h2>Every week's code, in one repository</h2>
-          <p>Follow along as each project lands: source, setup notes and progress.</p>
+<!-- ABOUT -->
+
+<section class="content-section" id="about">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>About Me</h2>
+            <div class="section-line"></div>
+            <p>
+                Combining engineering experience with
+                modern AI technologies.
+            </p>
         </div>
-        <div class="repo-path mono">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          <span>Naveentnmtp/<strong>12-Weeks-of-Agentic-AI</strong></span>
-          <span class="arrow" aria-hidden="true">↗</span>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+
+                <p>
+                    I'm <strong>Navaneethakrishnan S</strong>,
+                    a Senior Engineer with experience in
+                    business intelligence, data analytics,
+                    SQL and process automation.
+                </p>
+
+                <p>
+                    My professional work involves developing
+                    data-driven solutions using
+                    <strong>Power BI, SQL and automation technologies</strong>.
+                </p>
+
+                <p>
+                    I'm expanding my expertise into
+                    <strong>AI Engineering and Agentic AI</strong>,
+                    focusing on building applications that
+                    integrate LLMs, APIs, databases and
+                    business workflows.
+                </p>
+
+                <p>
+                    This portfolio documents practical projects,
+                    technical experiments and intelligent
+                    applications as I continue developing
+                    my engineering skills.
+                </p>
+
+            </div>
+
+            <div class="info-card">
+
+                <div class="info-row">
+                    <small>Current Role</small>
+                    <strong>Senior Engineer</strong>
+                </div>
+
+                <div class="info-row">
+                    <small>Core Experience</small>
+                    <strong>Business Intelligence & Automation</strong>
+                </div>
+
+                <div class="info-row">
+                    <small>Technical Focus</small>
+                    <strong>AI Agents & Intelligent Applications</strong>
+                </div>
+
+                <div class="info-row">
+                    <small>Development Approach</small>
+                    <strong>Practical, Project-Based Learning</strong>
+                </div>
+
+            </div>
+
         </div>
-      </a>
-    </section>
 
-    <!-- FUTURE PROJECTS -->
-    <section class="section roadmap" id="roadmap">
-      <header class="section-head">
-        <span class="index mono">05</span>
-        <h2>Future projects</h2>
-        <p class="section-sub">Weeks 02–12 are planned. Each card fills in as its agent ships.</p>
-      </header>
-      <ol class="future-grid">
-        <li class="future is-next"><span class="mono wk">Week 02</span><h3>Up next</h3><p>In progress. Details coming soon.</p><span class="mono state">building</span></li>
-        <li class="future"><span class="mono wk">Week 03</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 04</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 05</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 06</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 07</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 08</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 09</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 10</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 11</span><h3>To be announced</h3><p>Agent project placeholder.</p><span class="mono state">planned</span></li>
-        <li class="future"><span class="mono wk">Week 12</span><h3>To be announced</h3><p>Capstone project placeholder.</p><span class="mono state">planned</span></li>
-      </ol>
-    </section>
+    </div>
 
-    <!-- CONTACT -->
-    <section class="section contact" id="contact">
-      <header class="section-head">
-        <span class="index mono">06</span>
-        <h2>Contact</h2>
-      </header>
-      <div class="contact-body">
-        <p class="contact-lead">Building something with AI agents, or want to compare notes? Let's connect.</p>
-        <div class="contact-links">
-          <!-- Replace this href with your LinkedIn profile URL, e.g. https://www.linkedin.com/in/your-handle/ -->
-          <a class="contact-link" href="https://www.linkedin.com/search/results/people/?keywords=Navaneethakrishnan%20S" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-            <span><strong>LinkedIn</strong><small>Connect professionally</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="contact-link" href="https://github.com/Naveentnmtp" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-            <span><strong>GitHub</strong><small>@Naveentnmtp</small></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
+</section>
+
+<!-- SKILLS -->
+
+<section class="content-section skills-section" id="skills">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Technical Skills</h2>
+            <div class="section-line"></div>
+            <p>
+                Technologies I use for analytics,
+                automation and AI application development.
+            </p>
         </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <p class="mono">© <span id="year">2026</span> Navaneethakrishnan S · 12 Weeks of Agentic AI</p>
-    <a class="mono" href="#top">Back to top ↑</a>
-  </footer>
+        <div class="skills-grid">
 
-  <script src="/script.js" defer></script>
+            <div class="skill-card">
+                <h3>Programming & Data</h3>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">SQL</span>
+                    <span class="tag">SQLite</span>
+                    <span class="tag">Data Processing</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>AI & Agent Frameworks</h3>
+                <div class="tags">
+                    <span class="tag">LangGraph</span>
+                    <span class="tag">LangChain</span>
+                    <span class="tag">Ollama</span>
+                    <span class="tag">LLMs</span>
+                    <span class="tag">Tool Calling</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Backend & Applications</h3>
+                <div class="tags">
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">Streamlit</span>
+                    <span class="tag">REST APIs</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Business Intelligence</h3>
+                <div class="tags">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">DAX</span>
+                    <span class="tag">SQL Server</span>
+                    <span class="tag">Data Modelling</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Development Tools</h3>
+                <div class="tags">
+                    <span class="tag">GitHub</span>
+                    <span class="tag">GitHub Codespaces</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">VS Code</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Automation & Integration</h3>
+                <div class="tags">
+                    <span class="tag">Python Automation</span>
+                    <span class="tag">API Integration</span>
+                    <span class="tag">Workflow Automation</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="content-section" id="projects">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Featured Projects</h2>
+            <div class="section-line"></div>
+            <p>
+                Practical AI applications and automation solutions.
+                New projects will be added as they are developed.
+            </p>
+        </div>
+
+        <article class="project-card">
+
+            <div class="project-label">
+                Agentic AI | Working Prototype
+            </div>
+
+            <h3>Hospital OPD AI Assistant</h3>
+
+            <p>
+                An AI-powered outpatient appointment management
+                prototype built using Python, LangGraph,
+                FastAPI, Streamlit, SQLite and Ollama.
+            </p>
+
+            <p>
+                The application demonstrates how AI agents
+                interact with Python tools and databases
+                to support hospital appointment workflows.
+            </p>
+
+            <div class="project-features">
+
+                <div class="feature">
+                    ✓ AI-powered doctor search
+                </div>
+
+                <div class="feature">
+                    ✓ Appointment availability checking
+                </div>
+
+                <div class="feature">
+                    ✓ Appointment booking with confirmation
+                </div>
+
+                <div class="feature">
+                    ✓ Automatic OPD token generation
+                </div>
+
+                <div class="feature">
+                    ✓ FastAPI backend integration
+                </div>
+
+                <div class="feature">
+                    ✓ Docker-based application setup
+                </div>
+
+            </div>
+
+            <div class="tags">
+
+                <span class="tag">Python</span>
+                <span class="tag">LangGraph</span>
+                <span class="tag">Ollama</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Streamlit</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">Docker</span>
+
+            </div>
+
+            <div class="project-note">
+                <strong>Development Status:</strong>
+                Working learning prototype. Improvements to
+                conversational appointment booking and
+                session management are in progress.
+                The project uses fictional hospital data.
+            </div>
+
+            <div class="buttons">
+
+                <a
+                  href="https://github.com/Naveentnmtp/12-Weeks-of-Agentic-AI/tree/main/Week-01-Hospital-OPD-Agent"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary">
+                    View Source Code
+                </a>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="content-section contact-section" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <h2>Let's Connect</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="contact-box">
+
+            <p>
+                Interested in AI engineering, intelligent
+                automation or practical AI applications?
+                Let's connect and exchange ideas.
+            </p>
+
+            <div class="buttons" style="justify-content:center">
+
+                <a
+                  href="https://github.com/Naveentnmtp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary">
+                    GitHub
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/search/results/people/?keywords=Navaneethakrishnan%20S"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline">
+                    Find Me on LinkedIn
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © <span id="year"></span>
+        Navaneethakrishnan S.
+        AI Engineering & Intelligent Automation.
+    </p>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
 </body>
 </html>
